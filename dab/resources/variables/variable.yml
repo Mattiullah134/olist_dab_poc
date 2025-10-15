@@ -1,0 +1,4 @@
+variables:
+  catalog_name: 
+    description: This is for the catalog name
+    default: workspace
