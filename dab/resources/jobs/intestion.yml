@@ -2,11 +2,6 @@ resources:
   jobs:
     ingestion_raw_data:
       name: ingestion
-      trigger:
-        pause_status: UNPAUSED
-        periodic:
-          interval: 1
-          unit: DAYS
       tasks:
         - task_key: load_raw_data
           notebook_task:

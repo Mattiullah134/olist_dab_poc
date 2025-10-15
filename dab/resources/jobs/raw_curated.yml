@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    raw_curated:
+      name: raw_curated
+      tasks:
+        # Task 1: Run the Ingestion Job
+        - task_key: run_ingestion_job
+          run_job_task:
+            # Reference the ID of the 'ingestion_raw_data' resource defined above
+            job_id: ${resources.jobs.ingestion_raw_data.id}
+        
+        # Task 2: Run the Transformation Job (in sequence)
+        - task_key: run_curated_job
+          depends_on:
+            - task_key: run_ingestion_job # <-- Sequence enforced here
+          run_job_task:
+            # Reference the ID of the 'data_transformation' resource defined above
+            job_id: ${resources.jobs.curated_raw_data.id}

@@ -1,0 +1,68 @@
+resources:
+  jobs:
+    curated_raw_data:
+      name: curation
+      tasks:
+        - task_key: clickstream
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/click_stream.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: customers
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/customers.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: geolocation
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/geolocation.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: order_items
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/order_items.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: order_payments
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/order_payments.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: order_review
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/order_review.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: orders
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/orders.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: product_category_name_translation
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/product_category_name_translation.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: products
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/products.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+        - task_key: sellers
+          notebook_task:
+            notebook_path: ../../src/notebooks/curated/sellers.ipynb
+            base_parameters:
+              catalog: ${var.catalog_name}
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
